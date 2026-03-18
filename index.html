@@ -13,6 +13,7 @@
   --card: #ffffff;
   --primary: #6b4f3b;
   --accent: #c8a27c;
+  --text: #2d2d2d;
 }
 
 * {
@@ -22,17 +23,14 @@
   font-family: 'Poppins', sans-serif;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background: var(--bg);
+  color: var(--text);
 }
 
 /* HEADER */
 .header {
-  padding: 15px;
+  padding: 20px;
   text-align: center;
   background: linear-gradient(135deg, #6b4f3b, #8b6a52);
   color: white;
@@ -41,11 +39,15 @@ body {
   z-index: 1000;
 }
 
+.header h1 {
+  font-size: 24px;
+}
+
 /* SEARCH */
 .search-box {
   padding: 10px;
   position: sticky;
-  top: 60px;
+  top: 70px;
   background: var(--bg);
   z-index: 999;
 }
@@ -55,6 +57,7 @@ body {
   padding: 12px;
   border-radius: 25px;
   border: none;
+  outline: none;
   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
@@ -64,9 +67,9 @@ body {
   overflow-x: auto;
   gap: 10px;
   padding: 10px;
-  position: sticky;
-  top: 115px;
   background: var(--bg);
+  position: sticky;
+  top: 120px;
   z-index: 998;
 }
 
@@ -75,20 +78,14 @@ body {
   border: none;
   border-radius: 20px;
   background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
   cursor: pointer;
   white-space: nowrap;
-  transition: 0.3s;
-}
-
-.nav button.active {
-  background: var(--primary);
-  color: white;
 }
 
 /* SECTION */
 .section {
   padding: 15px;
-  scroll-margin-top: 160px; /* KEY FIX */
 }
 
 .section h2 {
@@ -106,7 +103,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  transition: 0.2s;
+  transition: 0.3s;
 }
 
 .card:hover {
@@ -115,6 +112,10 @@ body {
 
 .item-info {
   max-width: 70%;
+}
+
+.item-name {
+  font-weight: 500;
 }
 
 .calories {
@@ -132,17 +133,19 @@ body {
   height: 10px;
   border-radius: 50%;
   display: inline-block;
-  margin-right: 6px;
+  margin-right: 5px;
 }
 
 .veg { background: green; }
 .nonveg { background: red; }
 
+/* FOOTER */
 .footer {
   text-align: center;
   padding: 15px;
   background: #6b4f3b;
   color: white;
+  margin-top: 20px;
 }
 </style>
 </head>
@@ -150,73 +153,140 @@ body {
 <body>
 
 <div class="header">
-  <h2>Mystic Cafe</h2>
+  <h1>Mystic Cafe</h1>
+  <p>Premium Cafe Menu</p>
 </div>
 
 <div class="search-box">
   <input type="text" id="search" placeholder="Search menu...">
 </div>
 
-<div class="nav" id="nav">
-  <button onclick="go('beverages')">Beverages</button>
-  <button onclick="go('burger')">Burger</button>
-  <button onclick="go('sandwich')">Sandwich</button>
-  <button onclick="go('pizza')">Pizza</button>
-  <button onclick="go('wrap')">Wrap</button>
-  <button onclick="go('pasta')">Pasta</button>
-  <button onclick="go('cake')">Cakes</button>
-  <button onclick="go('tea')">Tea</button>
-  <button onclick="go('coffee')">Coffee</button>
+<div class="nav">
+  <button onclick="scrollToSection('beverages')">Beverages</button>
+  <button onclick="scrollToSection('burger')">Burger</button>
+  <button onclick="scrollToSection('sandwich')">Sandwich</button>
+  <button onclick="scrollToSection('pizza')">Pizza</button>
+  <button onclick="scrollToSection('wrap')">Wrap</button>
+  <button onclick="scrollToSection('pasta')">Pasta</button>
+  <button onclick="scrollToSection('cake')">Cakes</button>
+  <button onclick="scrollToSection('tea')">Tea</button>
+  <button onclick="scrollToSection('coffee')">Coffee</button>
 </div>
 
-<!-- SECTIONS (same content, shortened here for clarity — you can keep yours fully) -->
+<!-- BEVERAGES -->
+<div class="section" id="beverages">
+<h2>Beverages</h2>
 
-<div class="section" id="beverages"><h2>Beverages</h2></div>
-<div class="section" id="burger"><h2>Burger</h2></div>
-<div class="section" id="sandwich"><h2>Sandwich</h2></div>
-<div class="section" id="pizza"><h2>Pizza</h2></div>
-<div class="section" id="wrap"><h2>Wrap</h2></div>
-<div class="section" id="pasta"><h2>Pasta</h2></div>
-<div class="section" id="cake"><h2>Cakes</h2></div>
-<div class="section" id="tea"><h2>Tea</h2></div>
-<div class="section" id="coffee"><h2>Coffee</h2></div>
+<div class="card"><div class="item-info"><div class="item-name">Milk Shake</div><div class="calories">489 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div class="item-info"><div class="item-name">Vanilla Shake</div><div class="calories">700 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div class="item-info"><div class="item-name">Strawberry Shake</div><div class="calories">1012 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div class="item-info"><div class="item-name">Hazelnut Shake</div><div class="calories">497 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div class="item-info"><div class="item-name">Caramel Shake</div><div class="calories">447 Calories</div></div><div class="price">₹289</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">Watermelon Mojito</div><div class="calories">1221 Calories</div></div><div class="price">₹169</div></div>
+<div class="card"><div class="item-info"><div class="item-name">Mango Mojito</div><div class="calories">509 Calories</div></div><div class="price">₹169</div></div>
+
+</div>
+
+<!-- BURGER -->
+<div class="section" id="burger">
+<h2>Burger</h2>
+
+<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Grilled Chicken Burger</div><div class="calories">350 Calories</div></div><div class="price">₹399</div></div>
+
+<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Aloo Tikki Burger</div><div class="calories">367 Calories</div></div><div class="price">₹319</div></div>
+
+</div>
+
+<!-- SANDWICH -->
+<div class="section" id="sandwich">
+<h2>Sandwich</h2>
+
+<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Non Veg Club</div><div class="calories">217 Calories</div></div><div class="price">₹429</div></div>
+
+<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Chicken Tikka</div><div class="calories">387 Calories</div></div><div class="price">₹359</div></div>
+
+<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Paneer Tikka</div><div class="calories">374 Calories</div></div><div class="price">₹289</div></div>
+
+</div>
+
+<!-- PIZZA -->
+<div class="section" id="pizza">
+<h2>Pizza</h2>
+
+<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Margherita</div><div class="calories">118 Calories</div></div><div class="price">₹289</div></div>
+
+<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Four Season</div><div class="calories">113 Calories</div></div><div class="price">₹289</div></div>
+
+</div>
+
+<!-- WRAP -->
+<div class="section" id="wrap">
+<h2>Wrap</h2>
+
+<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Chicken Tikka Wrap</div><div class="calories">509 Calories</div></div><div class="price">₹389</div></div>
+
+<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Paneer Tikka Wrap</div><div class="calories">197 Calories</div></div><div class="price">₹289</div></div>
+
+</div>
+
+<!-- PASTA -->
+<div class="section" id="pasta">
+<h2>Pasta</h2>
+
+<div class="card"><div class="item-info"><div class="item-name">Penne Arrabiata</div><div class="calories">170 Calories</div></div><div class="price">₹389</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">Penne Alfredo</div><div class="calories">310 Calories</div></div><div class="price">₹389</div></div>
+
+</div>
+
+<!-- CAKES -->
+<div class="section" id="cake">
+<h2>Cakes & Desserts</h2>
+
+<div class="card"><div class="item-info"><div class="item-name">Chocolate Brownie</div><div class="calories">337 Calories</div></div><div class="price">₹289</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">French Heart</div><div class="calories">106 Calories</div></div><div class="price">₹189</div></div>
+
+</div>
+
+<!-- TEA -->
+<div class="section" id="tea">
+<h2>Tea</h2>
+
+<div class="card"><div class="item-info"><div class="item-name">Masala Chai</div><div class="calories">210 Calories</div></div><div class="price">₹169</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">Green Tea</div><div class="calories">2 Calories</div></div><div class="price">₹169</div></div>
+
+</div>
+
+<!-- COFFEE -->
+<div class="section" id="coffee">
+<h2>Coffee</h2>
+
+<div class="card"><div class="item-info"><div class="item-name">Espresso</div><div class="calories">35 Calories</div></div><div class="price">₹169</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">Cappuccino</div><div class="calories">35 Calories</div></div><div class="price">₹169</div></div>
+
+<div class="card"><div class="item-info"><div class="item-name">Latte</div><div class="calories">310 Calories</div></div><div class="price">₹169</div></div>
+
+</div>
 
 <div class="footer">
   <p>Reservations: 0120-4775500</p>
+  <p>+91 92893 66518</p>
 </div>
 
 <script>
-// FIXED SCROLL FUNCTION (OFFSET BASED)
-function go(id) {
-  const el = document.getElementById(id);
-  const y = el.getBoundingClientRect().top + window.pageYOffset - 150;
-  window.scrollTo({ top: y, behavior: 'smooth' });
-
-  // ACTIVE TAB
-  document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
-  event.target.classList.add('active');
+function scrollToSection(id) {
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
 }
 
-// SEARCH FIX
-document.getElementById('search').addEventListener('input', function () {
-  const value = this.value.toLowerCase();
+// SEARCH
+document.getElementById('search').addEventListener('input', function() {
+  let value = this.value.toLowerCase();
   document.querySelectorAll('.card').forEach(card => {
     card.style.display = card.innerText.toLowerCase().includes(value) ? 'flex' : 'none';
-  });
-});
-
-// AUTO ACTIVE TAB ON SCROLL (PRO LEVEL)
-window.addEventListener('scroll', () => {
-  let sections = document.querySelectorAll('.section');
-  let scrollPos = window.scrollY + 200;
-
-  sections.forEach(sec => {
-    if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-      document.querySelectorAll('.nav button').forEach(btn => btn.classList.remove('active'));
-      let id = sec.getAttribute('id');
-      let activeBtn = document.querySelector(`.nav button[onclick="go('${id}')"]`);
-      if (activeBtn) activeBtn.classList.add('active');
-    }
   });
 });
 </script>
