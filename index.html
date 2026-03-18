@@ -3,291 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mystic Cafe Menu</title>
+<title>Mystic Cafe</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg: #f5efe6;
-  --card: #ffffff;
-  --primary: #6b4f3b;
-  --accent: #c8a27c;
-  --text: #2d2d2d;
+  --bg:#f6f1ea;
+  --card:#fff;
+  --primary:#6b4f3b;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+body {margin:0;font-family:Poppins;background:var(--bg);}
+.header{background:#6b4f3b;color:#fff;text-align:center;padding:15px;position:sticky;top:0;z-index:1000;}
+.search{padding:10px;position:sticky;top:60px;background:#f6f1ea;}
+.search input{width:100%;padding:10px;border-radius:20px;border:none;}
+
+.nav{display:flex;overflow:auto;gap:8px;padding:10px;position:sticky;top:110px;background:#f6f1ea;}
+.nav button{padding:6px 12px;border:none;border-radius:20px;background:#fff;}
+.nav .active{background:#6b4f3b;color:#fff;}
+
+.section{padding:15px;scroll-margin-top:160px;}
+.section h2{color:#6b4f3b;}
+
+.card{
+background:#fff;
+padding:12px;
+border-radius:12px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+box-shadow:0 3px 8px rgba(0,0,0,0.05);
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-}
+.item-name{font-size:14px;}
+.cal{font-size:11px;color:gray;}
+.price{color:#6b4f3b;font-weight:600;}
 
-/* HEADER */
-.header {
-  padding: 20px;
-  text-align: center;
-  background: linear-gradient(135deg, #6b4f3b, #8b6a52);
-  color: white;
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;}
+.veg{background:green;}
+.nonveg{background:red;}
 
-.header h1 {
-  font-size: 24px;
-}
-
-/* SEARCH */
-.search-box {
-  padding: 10px;
-  position: sticky;
-  top: 70px;
-  background: var(--bg);
-  z-index: 999;
-}
-
-.search-box input {
-  width: 100%;
-  padding: 12px;
-  border-radius: 25px;
-  border: none;
-  outline: none;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
-
-/* NAV */
-.nav {
-  display: flex;
-  overflow-x: auto;
-  gap: 10px;
-  padding: 10px;
-  background: var(--bg);
-  position: sticky;
-  top: 120px;
-  z-index: 998;
-}
-
-.nav button {
-  padding: 8px 14px;
-  border: none;
-  border-radius: 20px;
-  background: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-/* SECTION */
-.section {
-  padding: 15px;
-}
-
-.section h2 {
-  margin-bottom: 10px;
-  color: var(--primary);
-}
-
-/* CARD */
-.card {
-  background: var(--card);
-  border-radius: 15px;
-  padding: 12px;
-  margin-bottom: 10px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  transition: 0.3s;
-}
-
-.card:hover {
-  transform: scale(1.02);
-}
-
-.item-info {
-  max-width: 70%;
-}
-
-.item-name {
-  font-weight: 500;
-}
-
-.calories {
-  font-size: 12px;
-  color: gray;
-}
-
-.price {
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-  margin-right: 5px;
-}
-
-.veg { background: green; }
-.nonveg { background: red; }
-
-/* FOOTER */
-.footer {
-  text-align: center;
-  padding: 15px;
-  background: #6b4f3b;
-  color: white;
-  margin-top: 20px;
-}
+.footer{background:#6b4f3b;color:#fff;text-align:center;padding:15px;}
 </style>
 </head>
 
 <body>
 
-<div class="header">
-  <h1>Mystic Cafe</h1>
-  <p>Premium Cafe Menu</p>
-</div>
+<div class="header">Mystic Cafe ☕</div>
 
-<div class="search-box">
-  <input type="text" id="search" placeholder="Search menu...">
+<div class="search">
+<input type="text" id="search" placeholder="Search...">
 </div>
 
 <div class="nav">
-  <button onclick="scrollToSection('beverages')">Beverages</button>
-  <button onclick="scrollToSection('burger')">Burger</button>
-  <button onclick="scrollToSection('sandwich')">Sandwich</button>
-  <button onclick="scrollToSection('pizza')">Pizza</button>
-  <button onclick="scrollToSection('wrap')">Wrap</button>
-  <button onclick="scrollToSection('pasta')">Pasta</button>
-  <button onclick="scrollToSection('cake')">Cakes</button>
-  <button onclick="scrollToSection('tea')">Tea</button>
-  <button onclick="scrollToSection('coffee')">Coffee</button>
+<button onclick="go(event,'beverages')">Beverages</button>
+<button onclick="go(event,'burger')">Burger</button>
+<button onclick="go(event,'patties')">Patties</button>
+<button onclick="go(event,'sandwich')">Sandwich</button>
+<button onclick="go(event,'pizza')">Pizza</button>
+<button onclick="go(event,'wrap')">Wrap</button>
+<button onclick="go(event,'maggi')">Maggi</button>
+<button onclick="go(event,'pasta')">Pasta</button>
+<button onclick="go(event,'cake')">Cakes</button>
+<button onclick="go(event,'tea')">Tea</button>
+<button onclick="go(event,'coffee')">Coffee</button>
+<button onclick="go(event,'drinks')">Drinks</button>
 </div>
 
 <!-- BEVERAGES -->
-<div class="section" id="beverages">
-<h2>Beverages</h2>
+<div class="section" id="beverages"><h2>Beverages</h2>
 
-<div class="card"><div class="item-info"><div class="item-name">Milk Shake</div><div class="calories">489 Calories</div></div><div class="price">₹289</div></div>
-<div class="card"><div class="item-info"><div class="item-name">Vanilla Shake</div><div class="calories">700 Calories</div></div><div class="price">₹289</div></div>
-<div class="card"><div class="item-info"><div class="item-name">Strawberry Shake</div><div class="calories">1012 Calories</div></div><div class="price">₹289</div></div>
-<div class="card"><div class="item-info"><div class="item-name">Hazelnut Shake</div><div class="calories">497 Calories</div></div><div class="price">₹289</div></div>
-<div class="card"><div class="item-info"><div class="item-name">Caramel Shake</div><div class="calories">447 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Milk Shake</div><div class="cal">489 Cal</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Vanilla</div><div class="cal">700 Cal</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Strawberry</div><div class="cal">1012 Cal</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Hazelnut</div><div class="cal">497 Cal</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Caramel</div><div class="cal">447 Cal</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Mango Lassi</div></div><div class="price">₹289</div></div>
+<div class="card"><div><div class="item-name">Oreo Chocolate</div></div><div class="price">₹329</div></div>
 
-<div class="card"><div class="item-info"><div class="item-name">Watermelon Mojito</div><div class="calories">1221 Calories</div></div><div class="price">₹169</div></div>
-<div class="card"><div class="item-info"><div class="item-name">Mango Mojito</div><div class="calories">509 Calories</div></div><div class="price">₹169</div></div>
+<h3>Mojito</h3>
+<div class="card"><div>Watermelon</div><div class="price">₹169</div></div>
+<div class="card"><div>Mango</div><div class="price">₹169</div></div>
+<div class="card"><div>Strawberry</div><div class="price">₹169</div></div>
+<div class="card"><div>Green Apple</div><div class="price">₹169</div></div>
+
+<h3>Espresso Based</h3>
+<div class="card"><div>Ice Latte</div><div class="price">₹169</div></div>
+<div class="card"><div>Ice Cappuccino</div><div class="price">₹169</div></div>
+<div class="card"><div>Ice Americano</div><div class="price">₹169</div></div>
+<div class="card"><div>Lungo</div><div class="price">₹169</div></div>
+<div class="card"><div>Frappuccino</div><div class="price">₹289</div></div>
 
 </div>
 
 <!-- BURGER -->
-<div class="section" id="burger">
-<h2>Burger</h2>
+<div class="section" id="burger"><h2>Burger</h2>
 
-<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Grilled Chicken Burger</div><div class="calories">350 Calories</div></div><div class="price">₹399</div></div>
+<div class="card"><div><span class="dot nonveg"></span>Grilled Chicken</div><div class="price">₹399</div></div>
+<div class="card"><div><span class="dot veg"></span>Aloo Tikki</div><div class="price">₹319</div></div>
 
-<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Aloo Tikki Burger</div><div class="calories">367 Calories</div></div><div class="price">₹319</div></div>
+</div>
+
+<!-- PATTIES -->
+<div class="section" id="patties"><h2>Patties</h2>
+
+<div class="card"><div><span class="dot nonveg"></span>Chicken Patties</div><div class="price">₹249</div></div>
+<div class="card"><div><span class="dot veg"></span>Paneer Patties</div><div class="price">₹209</div></div>
+<div class="card"><div><span class="dot veg"></span>Potato Patties</div><div class="price">₹189</div></div>
 
 </div>
 
 <!-- SANDWICH -->
-<div class="section" id="sandwich">
-<h2>Sandwich</h2>
+<div class="section" id="sandwich"><h2>Sandwich</h2>
 
-<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Non Veg Club</div><div class="calories">217 Calories</div></div><div class="price">₹429</div></div>
-
-<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Chicken Tikka</div><div class="calories">387 Calories</div></div><div class="price">₹359</div></div>
-
-<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Paneer Tikka</div><div class="calories">374 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div><span class="dot nonveg"></span>Non Veg Club</div><div class="price">₹429</div></div>
+<div class="card"><div><span class="dot nonveg"></span>Chicken Tikka</div><div class="price">₹359</div></div>
+<div class="card"><div><span class="dot veg"></span>OMG Exotic</div><div class="price">₹420</div></div>
+<div class="card"><div><span class="dot veg"></span>Paneer Tikka</div><div class="price">₹289</div></div>
 
 </div>
 
 <!-- PIZZA -->
-<div class="section" id="pizza">
-<h2>Pizza</h2>
+<div class="section" id="pizza"><h2>Pizza</h2>
 
-<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Margherita</div><div class="calories">118 Calories</div></div><div class="price">₹289</div></div>
-
-<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Four Season</div><div class="calories">113 Calories</div></div><div class="price">₹289</div></div>
+<div class="card"><div>Spicy Mushroom</div><div class="price">₹289</div></div>
+<div class="card"><div>Margherita</div><div class="price">₹289</div></div>
+<div class="card"><div>Four Season</div><div class="price">₹289</div></div>
+<div class="card"><div>Pizza Jaar</div><div class="price">₹289</div></div>
 
 </div>
 
 <!-- WRAP -->
-<div class="section" id="wrap">
-<h2>Wrap</h2>
+<div class="section" id="wrap"><h2>Wrap</h2>
 
-<div class="card"><div class="item-info"><span class="dot nonveg"></span><div class="item-name">Chicken Tikka Wrap</div><div class="calories">509 Calories</div></div><div class="price">₹389</div></div>
+<div class="card"><div><span class="dot nonveg"></span>Chicken Tikka</div><div class="price">₹389</div></div>
+<div class="card"><div><span class="dot veg"></span>Paneer Tikka</div><div class="price">₹289</div></div>
+<div class="card"><div><span class="dot veg"></span>Vegetable</div><div class="price">₹289</div></div>
 
-<div class="card"><div class="item-info"><span class="dot veg"></span><div class="item-name">Paneer Tikka Wrap</div><div class="calories">197 Calories</div></div><div class="price">₹289</div></div>
+</div>
+
+<!-- MAGGI -->
+<div class="section" id="maggi"><h2>Maggi</h2>
+
+<div class="card"><div>Masala</div><div class="price">₹169</div></div>
+<div class="card"><div>Vegetable</div><div class="price">₹189</div></div>
 
 </div>
 
 <!-- PASTA -->
-<div class="section" id="pasta">
-<h2>Pasta</h2>
+<div class="section" id="pasta"><h2>Pasta</h2>
 
-<div class="card"><div class="item-info"><div class="item-name">Penne Arrabiata</div><div class="calories">170 Calories</div></div><div class="price">₹389</div></div>
-
-<div class="card"><div class="item-info"><div class="item-name">Penne Alfredo</div><div class="calories">310 Calories</div></div><div class="price">₹389</div></div>
+<div class="card"><div>Penne Arrabiata</div><div class="price">₹389</div></div>
+<div class="card"><div>Penne Alfredo</div><div class="price">₹389</div></div>
+<div class="card"><div>Mamma Rosa</div><div class="price">₹389</div></div>
+<div class="card"><div>Pesto</div><div class="price">₹389</div></div>
 
 </div>
 
 <!-- CAKES -->
-<div class="section" id="cake">
-<h2>Cakes & Desserts</h2>
+<div class="section" id="cake"><h2>Cakes</h2>
 
-<div class="card"><div class="item-info"><div class="item-name">Chocolate Brownie</div><div class="calories">337 Calories</div></div><div class="price">₹289</div></div>
-
-<div class="card"><div class="item-info"><div class="item-name">French Heart</div><div class="calories">106 Calories</div></div><div class="price">₹189</div></div>
+<div class="card"><div>Chocolate Brownie</div><div class="price">₹289</div></div>
+<div class="card"><div>Walnut Brownie</div><div class="price">₹289</div></div>
+<div class="card"><div>French Heart</div><div class="price">₹189</div></div>
+<div class="card"><div>Donut</div><div class="price">₹179</div></div>
+<div class="card"><div>Croissant</div><div class="price">₹149</div></div>
 
 </div>
 
 <!-- TEA -->
-<div class="section" id="tea">
-<h2>Tea</h2>
+<div class="section" id="tea"><h2>Tea</h2>
 
-<div class="card"><div class="item-info"><div class="item-name">Masala Chai</div><div class="calories">210 Calories</div></div><div class="price">₹169</div></div>
-
-<div class="card"><div class="item-info"><div class="item-name">Green Tea</div><div class="calories">2 Calories</div></div><div class="price">₹169</div></div>
+<div class="card"><div>Masala Chai</div><div class="price">₹169</div></div>
+<div class="card"><div>Green Tea</div><div class="price">₹169</div></div>
+<div class="card"><div>Assam Tea</div><div class="price">₹169</div></div>
 
 </div>
 
 <!-- COFFEE -->
-<div class="section" id="coffee">
-<h2>Coffee</h2>
+<div class="section" id="coffee"><h2>Coffee</h2>
 
-<div class="card"><div class="item-info"><div class="item-name">Espresso</div><div class="calories">35 Calories</div></div><div class="price">₹169</div></div>
+<div class="card"><div>Espresso</div><div class="price">₹169</div></div>
+<div class="card"><div>Americano</div><div class="price">₹169</div></div>
+<div class="card"><div>Cappuccino</div><div class="price">₹169</div></div>
+<div class="card"><div>Latte</div><div class="price">₹169</div></div>
 
-<div class="card"><div class="item-info"><div class="item-name">Cappuccino</div><div class="calories">35 Calories</div></div><div class="price">₹169</div></div>
+</div>
 
-<div class="card"><div class="item-info"><div class="item-name">Latte</div><div class="calories">310 Calories</div></div><div class="price">₹169</div></div>
+<!-- DRINKS -->
+<div class="section" id="drinks"><h2>Aerated Drinks</h2>
+
+<div class="card"><div>Coke</div><div class="price">₹169</div></div>
+<div class="card"><div>Sprite</div><div class="price">₹169</div></div>
+<div class="card"><div>Red Bull</div><div class="price">₹255</div></div>
+<div class="card"><div>Water 1L</div><div class="price">₹109</div></div>
 
 </div>
 
 <div class="footer">
-  <p>Reservations: 0120-4775500</p>
-  <p>+91 92893 66518</p>
+📞 0120-4775500 | +91 92893 66518
 </div>
 
 <script>
-function scrollToSection(id) {
-  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+function go(e,id){
+let y=document.getElementById(id).offsetTop-150;
+window.scrollTo({top:y,behavior:'smooth'});
+document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+e.target.classList.add('active');
 }
 
-// SEARCH
-document.getElementById('search').addEventListener('input', function() {
-  let value = this.value.toLowerCase();
-  document.querySelectorAll('.card').forEach(card => {
-    card.style.display = card.innerText.toLowerCase().includes(value) ? 'flex' : 'none';
-  });
+document.getElementById('search').addEventListener('input',function(){
+let v=this.value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.innerText.toLowerCase().includes(v)?'flex':'none';
+});
 });
 </script>
 
