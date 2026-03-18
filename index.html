@@ -8,217 +8,270 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <style>
-:root {
-  --bg:#f6f1ea;
-  --card:#fff;
-  --primary:#6b4f3b;
+body{margin:0;font-family:Poppins;background:#f6f1ea;color:#222}
+.screen{display:none}
+.active{display:block}
+
+/* LANDING */
+.hero{
+height:60vh;
+background:url('https://images.unsplash.com/photo-1504674900247-0877df9cc836') center/cover;
+}
+.center{text-align:center;padding:30px}
+.btn{
+padding:14px 30px;
+border:2px solid #000;
+display:inline-block;
+margin-top:20px;
+cursor:pointer;
+transition:.3s;
+}
+.btn:hover{background:#000;color:#fff}
+
+/* CATEGORY */
+.header{
+padding:15px;
+font-weight:600;
+background:#fff;
+position:sticky;
+top:0;
+z-index:10;
 }
 
-body {margin:0;font-family:Poppins;background:var(--bg);}
-.header{background:#6b4f3b;color:#fff;text-align:center;padding:15px;position:sticky;top:0;z-index:1000;}
-.search{padding:10px;position:sticky;top:60px;background:#f6f1ea;}
-.search input{width:100%;padding:10px;border-radius:20px;border:none;}
+.category-card{
+margin:15px;
+height:130px;
+border-radius:14px;
+display:flex;
+align-items:center;
+justify-content:center;
+color:#fff;
+font-size:20px;
+font-weight:500;
+background-size:cover;
+position:relative;
+cursor:pointer;
+overflow:hidden;
+}
+.category-card::after{
+content:'';
+position:absolute;
+background:rgba(0,0,0,0.4);
+top:0;left:0;right:0;bottom:0;
+}
+.category-card span{position:relative;z-index:1}
 
-.nav{display:flex;overflow:auto;gap:8px;padding:10px;position:sticky;top:110px;background:#f6f1ea;}
-.nav button{padding:6px 12px;border:none;border-radius:20px;background:#fff;}
-.nav .active{background:#6b4f3b;color:#fff;}
-
-.section{padding:15px;scroll-margin-top:160px;}
-.section h2{color:#6b4f3b;}
-
-.card{
-background:#fff;
+/* MENU */
+.menu-top{
+display:flex;
+align-items:center;
+gap:10px;
 padding:12px;
+background:#fff;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+.search{
+flex:1;
+padding:8px 12px;
+border-radius:20px;
+border:none;
+background:#f1f1f1;
+}
+
+.filters{
+display:flex;
+gap:6px;
+padding:10px;
+}
+
+.filters button{
+flex:1;
+padding:8px;
+border:none;
+border-radius:20px;
+background:#fff;
+cursor:pointer;
+}
+
+.filters .active{background:#6b4f3b;color:#fff}
+
+.item{
+background:#fff;
+padding:14px;
+margin:8px;
 border-radius:12px;
-margin-bottom:10px;
 display:flex;
 justify-content:space-between;
+align-items:center;
 box-shadow:0 3px 8px rgba(0,0,0,0.05);
+cursor:pointer;
 }
 
-.item-name{font-size:14px;}
-.cal{font-size:11px;color:gray;}
-.price{color:#6b4f3b;font-weight:600;}
+.badge{
+width:10px;height:10px;border-radius:50%;
+display:inline-block;margin-right:6px;
+}
+.veg{background:green}
+.nonveg{background:red}
 
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px;}
-.veg{background:green;}
-.nonveg{background:red;}
+.price{font-weight:600;color:#6b4f3b}
 
-.footer{background:#6b4f3b;color:#fff;text-align:center;padding:15px;}
+/* DETAIL */
+.detail{
+padding:20px;
+}
+.back{cursor:pointer;margin-bottom:10px;font-size:18px}
+
+/* FOOTER */
+.footer{
+text-align:center;
+padding:15px;
+font-size:12px;
+color:#666;
+}
 </style>
 </head>
 
 <body>
 
-<div class="header">Mystic Cafe ☕</div>
-
-<div class="search">
-<input type="text" id="search" placeholder="Search...">
+<!-- LANDING -->
+<div id="landing" class="screen active">
+<div class="hero"></div>
+<div class="center">
+<h2>Welcome to</h2>
+<h1>Room Service!</h1>
+<div class="btn" onclick="show('category')">VIEW MENU</div>
+</div>
+<div class="footer">Powered by Mystic Cafe</div>
 </div>
 
-<div class="nav">
-<button onclick="go(event,'beverages')">Beverages</button>
-<button onclick="go(event,'burger')">Burger</button>
-<button onclick="go(event,'patties')">Patties</button>
-<button onclick="go(event,'sandwich')">Sandwich</button>
-<button onclick="go(event,'pizza')">Pizza</button>
-<button onclick="go(event,'wrap')">Wrap</button>
-<button onclick="go(event,'maggi')">Maggi</button>
-<button onclick="go(event,'pasta')">Pasta</button>
-<button onclick="go(event,'cake')">Cakes</button>
-<button onclick="go(event,'tea')">Tea</button>
-<button onclick="go(event,'coffee')">Coffee</button>
-<button onclick="go(event,'drinks')">Drinks</button>
-</div>
+<!-- CATEGORY -->
+<div id="category" class="screen">
+<div class="header">View Menu</div>
 
-<!-- BEVERAGES -->
-<div class="section" id="beverages"><h2>Beverages</h2>
+<div class="category-card" style="background-image:url('https://images.unsplash.com/photo-1498837167922-ddd27525d352')" onclick="openMenu('Breakfast')"><span>Breakfast</span></div>
 
-<div class="card"><div><div class="item-name">Milk Shake</div><div class="cal">489 Cal</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Vanilla</div><div class="cal">700 Cal</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Strawberry</div><div class="cal">1012 Cal</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Hazelnut</div><div class="cal">497 Cal</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Caramel</div><div class="cal">447 Cal</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Mango Lassi</div></div><div class="price">₹289</div></div>
-<div class="card"><div><div class="item-name">Oreo Chocolate</div></div><div class="price">₹329</div></div>
+<div class="category-card" style="background-image:url('https://images.unsplash.com/photo-1546069901-ba9599a7e63c')" onclick="openMenu('All Day')"><span>Ala Carte</span></div>
 
-<h3>Mojito</h3>
-<div class="card"><div>Watermelon</div><div class="price">₹169</div></div>
-<div class="card"><div>Mango</div><div class="price">₹169</div></div>
-<div class="card"><div>Strawberry</div><div class="price">₹169</div></div>
-<div class="card"><div>Green Apple</div><div class="price">₹169</div></div>
-
-<h3>Espresso Based</h3>
-<div class="card"><div>Ice Latte</div><div class="price">₹169</div></div>
-<div class="card"><div>Ice Cappuccino</div><div class="price">₹169</div></div>
-<div class="card"><div>Ice Americano</div><div class="price">₹169</div></div>
-<div class="card"><div>Lungo</div><div class="price">₹169</div></div>
-<div class="card"><div>Frappuccino</div><div class="price">₹289</div></div>
+<div class="category-card" style="background-image:url('https://images.unsplash.com/photo-1516684669134-de6f7c473a2a')" onclick="openMenu('Late Night')"><span>Late Night</span></div>
 
 </div>
 
-<!-- BURGER -->
-<div class="section" id="burger"><h2>Burger</h2>
+<!-- MENU -->
+<div id="menu" class="screen">
 
-<div class="card"><div><span class="dot nonveg"></span>Grilled Chicken</div><div class="price">₹399</div></div>
-<div class="card"><div><span class="dot veg"></span>Aloo Tikki</div><div class="price">₹319</div></div>
+<div class="menu-top">
+<span onclick="show('category')">⬅</span>
+<input class="search" id="search" placeholder="Search...">
+</div>
+
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">All</button>
+<button onclick="setFilter('veg',this)">Veg</button>
+<button onclick="setFilter('nonveg',this)">Non-Veg</button>
+</div>
+
+<div id="menuList"></div>
 
 </div>
 
-<!-- PATTIES -->
-<div class="section" id="patties"><h2>Patties</h2>
-
-<div class="card"><div><span class="dot nonveg"></span>Chicken Patties</div><div class="price">₹249</div></div>
-<div class="card"><div><span class="dot veg"></span>Paneer Patties</div><div class="price">₹209</div></div>
-<div class="card"><div><span class="dot veg"></span>Potato Patties</div><div class="price">₹189</div></div>
-
+<!-- DETAIL -->
+<div id="detail" class="screen">
+<div class="detail">
+<div class="back" onclick="show('menu')">⬅ Back</div>
+<h2 id="dName"></h2>
+<p id="dPrice"></p>
+<p id="dDesc"></p>
 </div>
-
-<!-- SANDWICH -->
-<div class="section" id="sandwich"><h2>Sandwich</h2>
-
-<div class="card"><div><span class="dot nonveg"></span>Non Veg Club</div><div class="price">₹429</div></div>
-<div class="card"><div><span class="dot nonveg"></span>Chicken Tikka</div><div class="price">₹359</div></div>
-<div class="card"><div><span class="dot veg"></span>OMG Exotic</div><div class="price">₹420</div></div>
-<div class="card"><div><span class="dot veg"></span>Paneer Tikka</div><div class="price">₹289</div></div>
-
-</div>
-
-<!-- PIZZA -->
-<div class="section" id="pizza"><h2>Pizza</h2>
-
-<div class="card"><div>Spicy Mushroom</div><div class="price">₹289</div></div>
-<div class="card"><div>Margherita</div><div class="price">₹289</div></div>
-<div class="card"><div>Four Season</div><div class="price">₹289</div></div>
-<div class="card"><div>Pizza Jaar</div><div class="price">₹289</div></div>
-
-</div>
-
-<!-- WRAP -->
-<div class="section" id="wrap"><h2>Wrap</h2>
-
-<div class="card"><div><span class="dot nonveg"></span>Chicken Tikka</div><div class="price">₹389</div></div>
-<div class="card"><div><span class="dot veg"></span>Paneer Tikka</div><div class="price">₹289</div></div>
-<div class="card"><div><span class="dot veg"></span>Vegetable</div><div class="price">₹289</div></div>
-
-</div>
-
-<!-- MAGGI -->
-<div class="section" id="maggi"><h2>Maggi</h2>
-
-<div class="card"><div>Masala</div><div class="price">₹169</div></div>
-<div class="card"><div>Vegetable</div><div class="price">₹189</div></div>
-
-</div>
-
-<!-- PASTA -->
-<div class="section" id="pasta"><h2>Pasta</h2>
-
-<div class="card"><div>Penne Arrabiata</div><div class="price">₹389</div></div>
-<div class="card"><div>Penne Alfredo</div><div class="price">₹389</div></div>
-<div class="card"><div>Mamma Rosa</div><div class="price">₹389</div></div>
-<div class="card"><div>Pesto</div><div class="price">₹389</div></div>
-
-</div>
-
-<!-- CAKES -->
-<div class="section" id="cake"><h2>Cakes</h2>
-
-<div class="card"><div>Chocolate Brownie</div><div class="price">₹289</div></div>
-<div class="card"><div>Walnut Brownie</div><div class="price">₹289</div></div>
-<div class="card"><div>French Heart</div><div class="price">₹189</div></div>
-<div class="card"><div>Donut</div><div class="price">₹179</div></div>
-<div class="card"><div>Croissant</div><div class="price">₹149</div></div>
-
-</div>
-
-<!-- TEA -->
-<div class="section" id="tea"><h2>Tea</h2>
-
-<div class="card"><div>Masala Chai</div><div class="price">₹169</div></div>
-<div class="card"><div>Green Tea</div><div class="price">₹169</div></div>
-<div class="card"><div>Assam Tea</div><div class="price">₹169</div></div>
-
-</div>
-
-<!-- COFFEE -->
-<div class="section" id="coffee"><h2>Coffee</h2>
-
-<div class="card"><div>Espresso</div><div class="price">₹169</div></div>
-<div class="card"><div>Americano</div><div class="price">₹169</div></div>
-<div class="card"><div>Cappuccino</div><div class="price">₹169</div></div>
-<div class="card"><div>Latte</div><div class="price">₹169</div></div>
-
-</div>
-
-<!-- DRINKS -->
-<div class="section" id="drinks"><h2>Aerated Drinks</h2>
-
-<div class="card"><div>Coke</div><div class="price">₹169</div></div>
-<div class="card"><div>Sprite</div><div class="price">₹169</div></div>
-<div class="card"><div>Red Bull</div><div class="price">₹255</div></div>
-<div class="card"><div>Water 1L</div><div class="price">₹109</div></div>
-
-</div>
-
-<div class="footer">
-📞 0120-4775500 | +91 92893 66518
 </div>
 
 <script>
-function go(e,id){
-let y=document.getElementById(id).offsetTop-150;
-window.scrollTo({top:y,behavior:'smooth'});
-document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
-e.target.classList.add('active');
+
+let currentFilter="all";
+let currentCategory="";
+
+// NAVIGATION
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
 }
 
-document.getElementById('search').addEventListener('input',function(){
-let v=this.value.toLowerCase();
-document.querySelectorAll('.card').forEach(c=>{
-c.style.display=c.innerText.toLowerCase().includes(v)?'flex':'none';
+// MENU DATA (FULLY EDITABLE)
+const data={
+"Breakfast":[
+{name:"Masala Chai",price:"₹169",veg:true,desc:"Indian spiced tea"},
+{name:"Green Tea",price:"₹169",veg:true,desc:"Healthy tea"},
+{name:"Cappuccino",price:"₹169",veg:true,desc:"Hot coffee"}
+],
+"All Day":[
+{name:"Paneer Tikka Sandwich",price:"₹289",veg:true,desc:"Grilled paneer sandwich"},
+{name:"Chicken Tikka Sandwich",price:"₹359",veg:false,desc:"Chicken tikka sandwich"},
+{name:"Veg Burger",price:"₹319",veg:true,desc:"Aloo tikki burger"},
+{name:"Chicken Burger",price:"₹399",veg:false,desc:"Grilled chicken burger"}
+],
+"Late Night":[
+{name:"Veg Caesar Salad",price:"₹749",veg:true,desc:"Fresh veg salad"},
+{name:"Non Veg Caesar Salad",price:"₹799",veg:false,desc:"Chicken salad"},
+{name:"French Fries",price:"₹199",veg:true,desc:"Crispy fries"}
+]
+};
+
+// OPEN MENU
+function openMenu(cat){
+currentCategory=cat;
+show('menu');
+renderMenu();
+}
+
+// RENDER MENU
+function renderMenu(){
+let html="";
+let search=document.getElementById('search').value?.toLowerCase()||"";
+
+data[currentCategory].forEach(item=>{
+let matchSearch=item.name.toLowerCase().includes(search);
+let matchFilter=currentFilter==="all"||
+(currentFilter==="veg"&&item.veg)||
+(currentFilter==="nonveg"&&!item.veg);
+
+if(matchSearch && matchFilter){
+html+=`
+<div class="item" onclick="openDetail('${item.name}')">
+<div>
+<span class="badge ${item.veg?'veg':'nonveg'}"></span>
+${item.name}
+</div>
+<div class="price">${item.price}</div>
+</div>`;
+}
 });
-});
+
+document.getElementById('menuList').innerHTML=html;
+}
+
+// FILTER
+function setFilter(type,btn){
+currentFilter=type;
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+renderMenu();
+}
+
+// SEARCH
+document.getElementById('search').addEventListener('input',renderMenu);
+
+// DETAIL
+function openDetail(name){
+let item=data[currentCategory].find(i=>i.name===name);
+show('detail');
+dName.innerText=item.name;
+dPrice.innerText=item.price;
+dDesc.innerText=item.desc;
+}
+
 </script>
 
 </body>
